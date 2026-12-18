@@ -4314,4 +4314,21 @@ route();
 <script id="lk46js">document.addEventListener('keydown',function(e){ var t=e.target; if((e.key==='Enter'||e.key===' ')&&t&&t.matches&&t.matches('.lockcard.lc-click,.toc-ico .lk[data-act]')){ e.preventDefault(); t.click(); } });</script>
 
 
-</body></html>
+<style id="premier-lock">
+.hdr .nav,.hdr .hdr-cta,.hdr .burger,.bk-nav,.bk-cta,.bk-burger,.mega,.audsel,.ftr-in,.ftr-base a{display:none!important}
+.ftr-base{border-top:0!important}
+</style>
+<script id="premier-lock-js">
+(function(){
+  var HOME='#/listing/managed-it-services', SITE='https://www.premier-ma-advisors.com/';
+  addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a'); if(!a)return;
+    if(a.matches('.bk-logo,.brand')){ e.preventDefault(); e.stopPropagation(); location.href=SITE; return; }
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('#/')===0 && h.indexOf(HOME)!==0){ e.preventDefault(); e.stopPropagation(); }
+  },true);
+  addEventListener('hashchange',function(){ if(location.hash.indexOf(HOME)!==0) location.replace(HOME); });
+  function fix(){ document.querySelectorAll('.bk-logo,.brand').forEach(function(a){ a.setAttribute('href',SITE); a.setAttribute('aria-label','Premier M&A Advisors website'); }); }
+  fix(); new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+})();
+</script></body></html>
